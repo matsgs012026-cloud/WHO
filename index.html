@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WHO — The Guessing Game</title>
+<style>
+:root{--bg:#090b18;--panel:#141a31;--panel2:#202744;--line:#354064;--txt:#f5f6ff;--muted:#aab3d1;--a:#b7a2ff;--b:#70e1d8}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#39316e,transparent 50%),linear-gradient(145deg,#080a16,#121832);color:var(--txt);font-family:Inter,system-ui,Segoe UI,sans-serif;display:grid;place-items:center;padding:20px}
+button{font:inherit;cursor:pointer}.app{width:min(920px,100%)}header{display:flex;align-items:center;justify-content:space-between;margin:0 0 20px}.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,var(--a),#6554d8);display:grid;place-items:center;font-size:27px;font-weight:900;box-shadow:0 8px 28px #7861e655}.brand h1{letter-spacing:5px;margin:0;font-size:25px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1px}.tag{color:var(--muted);border:1px solid var(--line);border-radius:30px;padding:8px 13px;font-size:12px}.credit{color:#d9d1ff;border:1px solid #7868b8;background:#7868b822;border-radius:30px;padding:8px 13px;font-size:12px;font-weight:700;white-space:nowrap}
+.panel{background:linear-gradient(155deg,#191f3bee,#10152bf5);border:1px solid #343d63;border-radius:26px;box-shadow:0 25px 80px #0008;overflow:hidden}.intro,.result{text-align:center;padding:44px 30px}.orb{width:105px;height:105px;border-radius:50%;margin:0 auto 24px;background:radial-gradient(circle at 35% 30%,#e0d4ff,#9681ed 48%,#403b94 80%);display:grid;place-items:center;font-size:46px;box-shadow:0 0 0 12px #a78bfa12,0 0 55px #8c70ef55;animation:float 4s ease-in-out infinite}@keyframes float{50%{transform:translateY(-7px)}}
+h2{font-size:clamp(28px,5vw,42px);line-height:1.1;margin:0 0 12px}.lead{color:var(--muted);max-width:620px;margin:0 auto 25px;line-height:1.65}.primary{border:0;border-radius:14px;padding:14px 24px;font-weight:800;color:#17132c;background:linear-gradient(100deg,#c9baff,#7de4dc);box-shadow:0 9px 25px #8d7be633}.secondary{border:1px solid var(--line);background:#222945;color:var(--txt);border-radius:12px;padding:11px 16px}.mini{font-size:12px;color:var(--muted);margin-top:22px}
+.game{display:none;padding:28px 32px 32px}.bar{height:6px;background:#2a3151;border-radius:20px;overflow:hidden;margin-bottom:20px}.fill{height:100%;width:0;background:linear-gradient(90deg,var(--a),var(--b));transition:.3s}.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-bottom:20px}.question{text-align:center;font-size:clamp(23px,4vw,34px);font-weight:760;line-height:1.25;min-height:100px;display:grid;place-items:center;max-width:690px;margin:0 auto 24px}.answers{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:650px;margin:auto}.answer{display:flex;align-items:center;gap:12px;text-align:left;padding:16px;border-radius:14px;border:1px solid #3a456c;background:linear-gradient(145deg,#222a48,#171d35);color:var(--txt);transition:.15s}.answer:hover{border-color:var(--a);transform:translateY(-2px);background:#2a3053}.symbol{width:31px;height:31px;border-radius:10px;background:#a78bfa22;color:#d0c5ff;display:grid;place-items:center;font-weight:900;flex-shrink:0}.actions{display:flex;justify-content:space-between;margin-top:24px;gap:10px}.result{display:none}.guess{font-size:clamp(30px,5vw,46px);font-weight:850;margin:12px 0}.confidence{display:inline-block;border:1px solid var(--line);border-radius:30px;padding:7px 12px;color:#cfc5ff;font-size:12px}.result p{color:var(--muted);line-height:1.6}.resultActions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:22px}.no{display:none;margin:18px auto 0;max-width:570px}.no input{width:min(100%,350px);padding:12px;border:1px solid var(--line);background:#0e1428;color:white;border-radius:10px}.note{color:#8792b7;text-align:center;font-size:11px;line-height:1.5;margin:16px auto;max-width:700px}
+@media(max-width:600px){body{padding:12px}.tag{display:none}.intro,.result{padding:35px 18px}.game{padding:22px 16px}.answers{grid-template-columns:1fr}.question{min-height:115px}.actions{margin-top:18px}}
+.alternatives{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:18px auto 0;max-width:650px}.alternatives button{font-size:13px}.note a{color:var(--a)}.secondary:disabled,.primary:disabled{opacity:.45;cursor:not-allowed}.answer:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--b);outline-offset:3px}.credit{white-space:normal}.no input{margin:4px}#saveStatus{min-height:1em;font-size:13px}.answers .answer:last-child{grid-column:1/-1}#memoryPanel{padding:12px;border:1px solid var(--line);border-radius:12px}#memoryPanel .secondary{display:inline-block;margin:4px;font-size:12px}@media(max-width:600px){.answers .answer:last-child{grid-column:auto}} </style></head>
+<body><main class="app">
+<header><div class="brand"><div class="logo">W</div><div><h1>WHO</h1><small>THE GUESSING GAME</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><div class="tag">✨ Think of anyone</div></div></header>
+<section class="panel">
+<div class="intro" id="intro"><div class="orb">✦</div><div class="credit" style="display:inline-block;margin:-8px auto 24px">Developed by Mats Skulstad</div><h2>I will try to guess<br>who you are thinking of.</h2><p class="lead">Think of a famous person, a historical figure, a fictional character – or yourself, a friend or a family member. Answer the questions. WHO will guess as soon as one candidate clearly stands out.</p><button class="primary" id="start">Start game →</button><div class="mini" id="dbStatus">Preparing the database …</div></div>
+<div class="game" id="game"><div class="bar"><div class="fill" id="fill"></div></div><div class="meta"><span id="step">QUESTION 1</span><span id="count">Candidates in the database</span></div><div class="question" id="q"></div><p id="nameHint" style="display:none;color:var(--muted);font-size:13px;text-align:center;margin:0 0 12px">Does the person or character have only one name? Treat it as the first name and choose “I don't know” for questions about the last name.</p><div class="answers" id="answers">
+<button class="answer" data-a="yes"><span class="symbol">✓</span>Yes</button><button class="answer" data-a="no"><span class="symbol">✕</span>No</button><button class="answer" data-a="probably"><span class="symbol">~</span>Probably</button><button class="answer" data-a="probablyNot"><span class="symbol">≈</span>Probably not</button><button class="answer" data-a="unknown"><span class="symbol">?</span>I don't know</button></div><div class="actions"><button class="secondary" id="back">← Previous</button><button class="secondary" id="skip">Skip →</button></div></div>
+<div class="result" id="result"><div style="font-size:58px">🔮</div><div style="font-size:12px;letter-spacing:2px;color:var(--muted)">WHO THINKS YOU ARE THINKING OF</div><div class="guess" id="guess"></div><div class="confidence" id="confidence"></div><p id="resultText">Did I guess correctly?</p><div class="resultActions"><button class="primary" id="right">Yes, correct!</button><button class="secondary" id="wrong">No, wrong</button><button class="secondary" id="more">More questions</button><button class="secondary" id="again">Play again</button></div><div id="alternatives" class="alternatives"></div><button class="secondary" id="manual" style="margin-top:14px">None of these – teach WHO</button><div class="no" id="addBox"><p><label for="newName"><strong>Who were you thinking of?</strong></label></p><p>Enter the name below. WHO remembers the name and your definite answers from this round for future games.</p><input id="newName" maxlength="120" autocomplete="off" placeholder="Who were you thinking of?" aria-label="Who were you thinking of?"><button class="primary" id="save">Save and teach WHO</button><p id="saveStatus" role="status"></p></div></div>
+</section><p class="note">WHO works offline. Biographical data: <a href="https://pantheon.world/data/datasets" target="_blank" rel="noopener">Pantheon 2.0 (2025)</a>, Datawheel, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Adapted: selected biographical fields, normalization and original characters. Reference: Yu et al. (2016), Scientific Data 2:150075, doi:10.1038/sdata.2015.75. Additional dataset: <a href="https://doi.org/10.17632/2sfz4tt88g.1" target="_blank" rel="noopener">AgeDataset</a>, Issa and Rahimberdi Annamoradnejad (2022), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. 200,000 additional historical profiles; names, ages, occupations and country associations have been normalized, and country association is not treated as country of birth. Birth countries refer to present-day geographical boundaries, not necessarily citizenship. Data may be incomplete or outdated. Fictional characters: <a href="https://huggingface.co/datasets/Pclanglais/AllWikidataCharacters" target="_blank" rel="noopener">AllWikidataCharacters / Wikidata (CC0)</a>; <a href="https://comicbookco.com/codex/data/characters/" target="_blank" rel="noopener">Comic Book Co Codex (CC BY 4.0)</a>; <a href="https://www.cs.cmu.edu/~ark/personas/" target="_blank" rel="noopener">CMU Movie Summary Corpus</a>, Bamman, O’Connor and Smith (2013), CC BY-SA. Selection, deduplication and normalization. Many characters have only a name or limited attributes. Film characters are inferred from narrative film genres and their credited roles; some portrayals may be based on real people. Distinct source IDs and film titles distinguish namesakes. Individual entries have not all been manually verified.</p><div class="note"><button class="secondary" id="memory">My local memory</button><span id="memoryCount"></span></div><div id="memoryPanel" class="note" hidden><p>WHO remembers information only on this device. You may use nicknames. Do not enter sensitive information about other people.</p><button class="secondary" id="exportMemory">Export memory</button> <label class="secondary" style="cursor:pointer">Import memory<input id="importMemory" type="file" accept="application/json,.json" hidden></label> <button class="secondary" id="clearMemory">Clear local memory</button><p id="memoryMessage" role="status"></p></div>
+</main>
+<script src="catalog_part0.js"></script>
+<script src="catalog_part1.js"></script>
+<script src="catalog_part2.js"></script>
+<script src="catalog_part3.js"></script>
+<script src="catalog_part4.js"></script>
+<script src="catalog_part5.js"></script>
+<script src="catalog_part6.js"></script>
+<script src="fictionalCatalog_part0.js"></script>
+<script src="fictionalCatalog_part1.js"></script>
+<script src="fictionalCatalog_part2.js"></script>
+<script src="fictionalCatalog_part3.js"></script>
+<script>
+const raw=[["Spider-Man","fict,hero,marvel,film,tv,game,mask,super,young,comic"],["Batman","fict,hero,dc,film,tv,game,mask,detective"],["Superman","fict,hero,dc,film,tv,game,super,space"],["Wonder Woman","fict,hero,dc,film,tv,game,super,royal,female"],["Iron Man","fict,hero,marvel,film,game,mask,comic"],["Captain America","fict,hero,marvel,film,tv,game,mask"],["Thor","fict,hero,marvel,film,tv,game,super,magic"],["Hulk","fict,hero,marvel,film,tv,game,super"],["Black Panther","fict,hero,marvel,film,game,royal,mask"],["Black Widow","fict,hero,marvel,film,game,female,spy"],["Doctor Strange","fict,hero,marvel,film,game,magic,super"],["Deadpool","fict,hero,marvel,film,game,mask,comic"],["Joker","fict,dc,film,tv,game,villain,comic"],["Harley Quinn","fict,dc,film,tv,game,villain,female,comic"],["Aquaman","fict,hero,dc,film,game,super,water"],["The Flash","fict,hero,dc,film,tv,game,super"],["Green Lantern","fict,hero,dc,film,tv,game,space"],["Harry Potter","fict,film,book,magic,young,male"],["Hermione Granger","fict,film,book,magic,young,female"],["Ron Weasley","fict,film,book,magic,young,male"],["Voldemort","fict,film,book,magic,villain,male"],["Dumbledore","fict,film,book,magic,male"],["Darth Vader","fict,film,tv,game,space,mask,villain,male"],["Luke Skywalker","fict,film,tv,game,space,magic,male,hero"],["Princess Leia","fict,film,tv,game,space,royal,female,hero"],["Yoda","fict,film,tv,game,space,magic,creature,male"],["Baby Yoda / Grogu","fict,tv,space,magic,creature,young"],["Obi-Wan Kenobi","fict,film,tv,game,space,magic,male,hero"],["Jabba the Hutt","fict,film,space,creature,villain"],["Elsa","fict,animation,film,music,magic,royal,female,young"],["Anna","fict,animation,film,music,royal,female,young"],["Mickey Mouse","fict,animation,film,tv,game,animal,comic"],["Minnie Mouse","fict,animation,film,tv,animal,female"],["Donald Duck","fict,animation,film,tv,game,animal,comic"],["Goofy","fict,animation,film,tv,animal,comic"],["Simba","fict,animation,film,animal,royal,male"],["Mufasa","fict,animation,film,animal,royal,male"],["Shrek","fict,animation,film,game,creature,comic,male"],["Donkey","fict,animation,film,creature,comic,male"],["Buzz Lightyear","fict,animation,film,space,hero,male"],["Woody","fict,animation,film,male,hero"],["Nemo","fict,animation,film,animal,water,young"],["Dory","fict,animation,film,animal,water,female,comic"],["Lightning McQueen","fict,animation,film,game,vehicle,male"],["Mater","fict,animation,film,vehicle,male,comic"],["Woody Woodpecker","fict,animation,tv,animal,comic"],["SpongeBob SquarePants","fict,animation,tv,game,creature,water,comic,male"],["Patrick Star","fict,animation,tv,creature,water,comic,male"],["Squidward","fict,animation,tv,creature,water,male"],["Tom","fict,animation,tv,animal,comic,male"],["Jerry","fict,animation,tv,animal,comic,male"],["Bugs Bunny","fict,animation,tv,animal,comic,male"],["Scooby-Doo","fict,animation,tv,animal,detective,comic,male"],["Shaggy Rogers","fict,animation,tv,detective,comic,male"],["Velma","fict,animation,tv,detective,female"],["Bart Simpson","fict,animation,tv,comic,young,male"],["Homer Simpson","fict,animation,tv,comic,male"],["Lisa Simpson","fict,animation,tv,music,young,female"],["Peter Griffin","fict,animation,tv,comic,male"],["Stewie Griffin","fict,animation,tv,comic,young,male"],["Rick Sanchez","fict,animation,tv,science,space,male"],["Morty Smith","fict,animation,tv,science,space,young,male"],["Mario","fict,game,animation,film,hero,male"],["Luigi","fict,game,animation,film,hero,male"],["Princess Peach","fict,game,animation,film,royal,female"],["Bowser","fict,game,animation,film,villain,creature,male"],["Yoshi","fict,game,animation,film,creature,male"],["Sonic","fict,game,animation,film,tv,animal,hero,male"],["Tails","fict,game,animation,tv,animal,hero,male"],["Knuckles","fict,game,animation,film,animal,hero,male"],["Pikachu","fict,game,animation,film,animal,hero,creature"],["Ash Ketchum","fict,game,animation,tv,young,male,hero"],["Lara Croft","fict,game,film,hero,female,adventure"],["Master Chief","fict,game,space,hero,mask,male"],["Kratos","fict,game,hero,male,magic"],["Nathan Drake","fict,game,hero,male,adventure"],["Geralt of Rivia","fict,game,book,tv,magic,male,hero"],["Minecraft Steve","fict,game,male"],["Creeper","fict,game,creature,villain"],["Pac-Man","fict,game,animation,creature"],["Kirby","fict,game,animation,creature,hero"],["Link","fict,game,hero,male,magic"],["Zelda","fict,game,royal,female,magic"],["Wednesday Addams","fict,tv,film,young,female,detective,magic"],["Sherlock Holmes","fict,book,film,tv,detective,male"],["James Bond","fict,book,film,tv,spy,male"],["Indiana Jones","fict,film,adventure,male"],["Jack Sparrow","fict,film,adventure,male,comic"],["Hannibal Lecter","fict,film,tv,villain,detective,male"],["Katniss Everdeen","fict,book,film,hero,female,young"],["Frodo Baggins","fict,book,film,magic,male,young"],["Gandalf","fict,book,film,magic,male,hero"],["Gollum","fict,book,film,creature,male"],["Legolas","fict,book,film,magic,male,hero"],["Daenerys Targaryen","fict,book,tv,royal,female,magic"],["Jon Snow","fict,book,tv,hero,male"],["Barbie","fict,animation,film,game,female"],["Ken","fict,animation,film,game,male"],["Peppa Pig","fict,animation,tv,animal,young,female"],["Bluey","fict,animation,tv,animal,young,female"],["Winnie-the-Pooh","fict,animation,book,animal,male"],["Paddington Bear","fict,book,film,animal,male"],["The Grinch","fict,book,film,creature,comic,male"],["Taylor Swift","real,music,female,alive"],["Beyoncé","real,music,female,alive"],["Ariana Grande","real,music,female,alive"],["Rihanna","real,music,female,alive"],["Lady Gaga","real,music,female,alive"],["Billie Eilish","real,music,female,alive"],["Ed Sheeran","real,music,male,alive"],["Justin Bieber","real,music,male,alive"],["Harry Styles","real,music,male,alive"],["Drake","real,music,male,alive"],["Eminem","real,music,male,alive"],["The Weeknd","real,music,male,alive"],["Bruno Mars","real,music,male,alive"],["Adele","real,music,female,alive"],["Madonna","real,music,female,alive"],["Michael Jackson","real,music,male,dead"],["Elvis Presley","real,music,male,dead"],["Freddie Mercury","real,music,male,dead"],["David Bowie","real,music,male,dead"],["Kurt Cobain","real,music,male,dead"],["Cristiano Ronaldo","real,sport,male,alive,football"],["Lionel Messi","real,sport,male,alive,football"],["Neymar","real,sport,male,alive,football"],["Kylian Mbappé","real,sport,male,alive,football"],["Erling Haaland","real,sport,male,alive,football"],["David Beckham","real,sport,male,alive,football"],["Zlatan Ibrahimović","real,sport,male,alive,football"],["Pelé","real,sport,male,dead,football"],["Diego Maradona","real,sport,male,dead,football"],["Mohamed Salah","real,sport,male,alive,football"],["LeBron James","real,sport,male,alive,basketball"],["Michael Jordan","real,sport,male,alive,basketball"],["Stephen Curry","real,sport,male,alive,basketball"],["Serena Williams","real,sport,female,alive,tennis"],["Roger Federer","real,sport,male,alive,tennis"],["Rafael Nadal","real,sport,male,alive,tennis"],["Novak Djokovic","real,sport,male,alive,tennis"],["Usain Bolt","real,sport,male,alive,athletics"],["Lewis Hamilton","real,sport,male,alive,racing"],["Max Verstappen","real,sport,male,alive,racing"],["Tiger Woods","real,sport,male,alive,golf"],["Mike Tyson","real,sport,male,alive,boxing"],["Muhammad Ali","real,sport,male,dead,boxing"],["Dwayne Johnson","real,film,tv,male,alive,actor,sport"],["Tom Cruise","real,film,male,alive,actor"],["Leonardo DiCaprio","real,film,male,alive,actor"],["Brad Pitt","real,film,male,alive,actor"],["Keanu Reeves","real,film,male,alive,actor"],["Johnny Depp","real,film,male,alive,actor"],["Will Smith","real,film,male,alive,actor,music"],["Ryan Reynolds","real,film,male,alive,actor,comic"],["Robert Downey Jr.","real,film,male,alive,actor"],["Morgan Freeman","real,film,male,alive,actor"],["Arnold Schwarzenegger","real,film,male,alive,actor,sport"],["Jackie Chan","real,film,male,alive,actor"],["Jim Carrey","real,film,male,alive,actor,comic"],["Jennifer Aniston","real,film,tv,female,alive,actor"],["Angelina Jolie","real,film,female,alive,actor"],["Scarlett Johansson","real,film,female,alive,actor"],["Margot Robbie","real,film,female,alive,actor"],["Zendaya","real,film,tv,female,alive,actor,music"],["Emma Watson","real,film,female,alive,actor"],["Meryl Streep","real,film,female,alive,actor"],["Marilyn Monroe","real,film,female,dead,actor"],["Audrey Hepburn","real,film,female,dead,actor"],["Rowan Atkinson","real,film,tv,male,alive,actor,comic"],["MrBeast","real,tv,male,alive,youtube"],["PewDiePie","real,tv,male,alive,youtube"],["Markiplier","real,tv,male,alive,youtube"],["KSI","real,tv,male,alive,youtube,music,sport"],["Logan Paul","real,tv,male,alive,youtube,sport"],["IShowSpeed","real,tv,male,alive,youtube"],["Gordon Ramsay","real,tv,male,alive,chef"],["Oprah Winfrey","real,tv,female,alive,host"],["David Attenborough","real,tv,male,alive,science"],["Elon Musk","real,male,alive,business,science,space"],["Bill Gates","real,male,alive,business,science"],["Steve Jobs","real,male,dead,business,science"],["Mark Zuckerberg","real,male,alive,business,science"],["Jeff Bezos","real,male,alive,business"],["Donald Trump","real,male,alive,politics"],["Barack Obama","real,male,alive,politics"],["Joe Biden","real,male,alive,politics"],["Vladimir Putin","real,male,alive,politics"],["Volodymyr Zelenskyy","real,male,alive,politics,actor"],["Winston Churchill","real,male,dead,politics,history"],["Queen Elizabeth II","real,female,dead,royal,history"],["King Charles III","real,male,alive,royal,history"],["Princess Diana","real,female,dead,royal,history"],["Cleopatra","real,female,dead,royal,history"],["Julius Caesar","real,male,dead,royal,history"],["Napoleon Bonaparte","real,male,dead,history,politics"],["Albert Einstein","real,male,dead,science,history"],["Isaac Newton","real,male,dead,science,history"],["Marie Curie","real,female,dead,science,history"],["Nikola Tesla","real,male,dead,science,history"],["Stephen Hawking","real,male,dead,science,history"],["Charles Darwin","real,male,dead,science,history"],["Anne Frank","real,female,dead,history"],["Martin Luther King Jr.","real,male,dead,history,politics"],["Nelson Mandela","real,male,dead,history,politics"],["Mahatma Gandhi","real,male,dead,history,politics"],["Mother Teresa","real,female,dead,history"],["Pope Francis","real,male,dead,history"],["Greta Thunberg","real,female,alive,politics"],["Malala Yousafzai","real,female,alive,history"],["Snoop Dogg","real,music,male,alive"],["Genghis Khan","real,male,dead,history,royal"],["Vincent van Gogh","real,male,dead,art,history"],["Pablo Picasso","real,male,dead,art,history"],["William Shakespeare","real,male,dead,art,history"],["J.K. Rowling","real,female,alive,art,book"],["Stephen King","real,male,alive,art,book"]];
+const catalog=[...catalog_part0,...catalog_part1,...catalog_part2,...catalog_part3,...catalog_part4,...catalog_part5,...catalog_part6];
+const associationCountries=["Germany","United States","France","Austria","Hungary","United Kingdom","Switzerland","Italy","Poland","Spain","Canada","Sweden","Belgium","Japan","Denmark","Norway","Netherlands","China","Romania","Australia","Brazil","Mexico","Argentina","Finland","Russia","Portugal","Israel","Ireland","Greece","Estonia"];
+const fictionalCatalog=[...fictionalCatalog_part0,...fictionalCatalog_part1,...fictionalCatalog_part2,...fictionalCatalog_part3];
+const occupations=["ACTOR","AMERICAN FOOTBALL PLAYER","ANTHROPOLOGIST","ARCHAEOLOGIST","ARCHITECT","ARTIST","ASTRONAUT","ASTRONOMER","ATHLETE","BADMINTON PLAYER","BASEBALL PLAYER","BASKETBALL PLAYER","BIOLOGIST","BOXER","BULLFIGHTER","BUSINESSPERSON","CELEBRITY","CHEF","CHEMIST","CHESS PLAYER","COACH","COMEDIAN","COMIC ARTIST","COMPANION","COMPOSER","COMPUTER SCIENTIST","CONDUCTOR","CRICKETER","CRITIC","CYCLIST","DANCER","DESIGNER","DIPLOMAT","ECONOMIST","ENGINEER","EXPLORER","EXTREMIST","FASHION DESIGNER","FENCER","FILM DIRECTOR","GAME DESIGNER","GAMER","GEOGRAPHER","GEOLOGIST","GO PLAYER","GOLFER","GYMNAST","HANDBALL PLAYER","HISTORIAN","HOCKEY PLAYER","INSPIRATION","INVENTOR","JOURNALIST","JUDGE","LAWYER","LINGUIST","MAFIOSO","MAGICIAN","MARTIAL ARTS","MATHEMATICIAN","MILITARY PERSONNEL","MODEL","MOUNTAINEER","MUSICIAN","NOBLEMAN","OCCULTIST","PAINTER","PHILOSOPHER","PHOTOGRAPHER","PHYSICIAN","PHYSICIST","PILOT","PIRATE","POKER PLAYER","POLITICAL SCIENTIST","POLITICIAN","PORNOGRAPHIC ACTOR","PRESENTER","PRODUCER","PSYCHOLOGIST","PUBLIC WORKER","RACING DRIVER","REFEREE","RELIGIOUS FIGURE","RUGBY PLAYER","SCULPTOR","SINGER","SKATER","SKIER","SNOOKER","SOCCER PLAYER","SOCIAL ACTIVIST","SOCIOLOGIST","STATISTICIAN","SWIMMER","TABLE TENNIS PLAYER","TENNIS PLAYER","VOLLEYBALL PLAYER","WRESTLER","WRITER","YOUTUBER"];
+const birthCountries=["United States","United Kingdom","Germany","France","Japan","Italy","Russia","Spain","Brazil","Canada","Sweden","India","Netherlands","China","Poland","Türkiye","Ukraine","Austria","Australia","Belgium","Czechia","Argentina","Hungary","South Korea","Norway","Denmark","Greece","Switzerland","Romania","Mexico","Finland","Croatia","Egypt","Serbia","Iran","Portugal","Ireland","South Africa","Israel","New Zealand","Uruguay","Bulgaria","Belarus","Slovakia","Georgia","Colombia","Bosnia and Herzegovina","Iraq","Estonia","Slovenia","Saudi Arabia","Chile","Lithuania","Latvia","Cuba","Nigeria","Peru","Morocco","Kazakhstan","Azerbaijan","Uzbekistan","Tunisia","Algeria","Jamaica","Thailand","Pakistan","Syria","Kenya","Paraguay","Venezuela","Iceland","Indonesia","Armenia","Afghanistan","Ecuador","Ghana","Philippines","Cameroon","North Korea","Montenegro","North Macedonia","Côte d'Ivoire","Albania","Lebanon","Taiwan","Senegal","Hong Kong","Ethiopia","Costa Rica","Vietnam","Moldova","Malaysia","Democratic Republic of the Congo","Bolivia","Luxembourg","Dominican Republic","Mongolia","Haiti","Puerto Rico","Honduras","Cyprus","Trinidad and Tobago","Kyrgyzstan","Angola","Libya","Bangladesh","Mali","Malta","Panama"];
+// WHO: offline candidate engine. Pantheon records retain stable Wikidata IDs.
+const $=id=>document.getElementById(id), fmt=n=>n.toLocaleString('en-US');
+const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ø/gi,'o').replace(/æ/gi,'ae').replace(/ß/gi,'ss').toLowerCase().trim();
+const nameKey=s=>norm(s).replace(/[^a-z0-9\p{L}]+/gu,' ');
+const roleNo=Object.fromEntries(occupations.map(r=>[r,({"SOCCER PLAYER":"football (soccer) player","ATHLETE":"track and field athlete","NOBLEMAN":"member of royalty or nobility","MARTIAL ARTS":"martial artist","SNOOKER":"snooker player","COMPANION":"companion of a famous person","INSPIRATION":"inspirational figure","MILITARY PERSONNEL":"member of the military","YOUTUBER":"YouTuber","GO PLAYER":"Go player"})[r]||r.toLowerCase()]));
+const article=s=>/^YouTuber/i.test(s)?'a ':/^[aeiou]/i.test(s)?'an ':'a ';
+const countryNo={'United States':'the United States','United Kingdom':'the United Kingdom','Netherlands':'the Netherlands','Philippines':'the Philippines','Dominican Republic':'the Dominican Republic','Democratic Republic of the Congo':'the Democratic Republic of the Congo'};
+const groupRoles={
+ sport:['SOCCER PLAYER','ATHLETE','BASKETBALL PLAYER','CYCLIST','TENNIS PLAYER','SWIMMER','WRESTLER','RACING DRIVER','SKIER','HOCKEY PLAYER','BOXER','GYMNAST','HANDBALL PLAYER','SKATER','COACH','CHESS PLAYER','FENCER','VOLLEYBALL PLAYER','BADMINTON PLAYER','MARTIAL ARTS','REFEREE','RUGBY PLAYER','CRICKETER','TABLE TENNIS PLAYER','BASEBALL PLAYER','GOLFER','SNOOKER','AMERICAN FOOTBALL PLAYER','MOUNTAINEER','BULLFIGHTER','GO PLAYER'],
+ music:['SINGER','MUSICIAN','COMPOSER','CONDUCTOR'],film:['ACTOR','FILM DIRECTOR','PRODUCER'],politics:['POLITICIAN','DIPLOMAT','POLITICAL SCIENTIST'],science:['BIOLOGIST','PHYSICIST','MATHEMATICIAN','ASTRONOMER','CHEMIST','INVENTOR','ENGINEER','COMPUTER SCIENTIST','GEOLOGIST','STATISTICIAN'],art:['PAINTER','SCULPTOR','ARTIST','PHOTOGRAPHER','COMIC ARTIST','DESIGNER'],book:['WRITER'],business:['BUSINESSPERSON'],royal:['NOBLEMAN'],football:['SOCCER PLAYER'],basketball:['BASKETBALL PLAYER'],tennis:['TENNIS PLAYER'],racing:['RACING DRIVER'],youtube:['YOUTUBER'],chef:['CHEF'],golf:['GOLFER'],boxing:['BOXER'],athletics:['ATHLETE'],actor:['ACTOR'],tv:['PRESENTER','ACTOR'],comic:['COMEDIAN'],space:['ASTRONAUT'],game:['GAME DESIGNER','GAMER'],host:['PRESENTER']};
+const groupsByRole=new Map(occupations.map(r=>[r,new Set(Object.keys(groupRoles).filter(g=>groupRoles[g].includes(r)))]));
+function parseStorage(key,fallback){try{return JSON.parse(localStorage.getItem(key)||'null')??fallback}catch{return fallback}}
+let memory=parseStorage('who_v3_memory',{});if(!memory||typeof memory!=='object'||Array.isArray(memory))memory={};
+function persist(){try{localStorage.setItem('who_v3_memory',JSON.stringify(memory));updateMemory();return true}catch{updateMemory('Your browser does not allow permanent storage.');return false}}
+const people=[],byId=new Map(),byName=new Map();
+function put(p){if(byId.has(p.id))return;people.push(p);byId.set(p.id,p);const key=nameKey(p.name);if(!byName.has(key))byName.set(key,[]);byName.get(key).push(p)}
+function makeProfile(id,name,extra={}){const words=norm(name).split(/\s+/).filter(Boolean);return {id,name,first:words[0]||'',last:words.length>1?words.at(-1):'',words:words.length,prior:0,...extra}}
+const originalCatalogIds=new Set(catalog.slice(0,-100000).map(row=>row[0]));
+for(let i=0;i<catalog.length;i++){
+ const [id,name,role,gender,alive,country,birth,death,langs,associated,extraGroup]=catalog[i];
+ put(makeProfile(id,name,{role,gender,alive,country,birth,death,langs,real:true,public:true,prior:2.8*Math.exp(-i/9000),tags:groupsByRole.get(role),associated,extra:extraGroup?new Set([extraGroup]):undefined}))
+}
+for(const [name,tags] of raw){
+ const t=new Set(tags.split(',')), matches=byName.get(nameKey(name))?.filter(p=>originalCatalogIds.has(p.id)||!p.role&&!p.country&&!p.birth&&!p.associated);
+ const existing=t.has('real')&&matches?.length===1?matches[0]:null;
+ if(existing){existing.extra=t;existing.prior+=2.5}
+ else put(makeProfile('seed:'+name,name,{real:t.has('real'),public:true,extra:t,prior:3.5,gender:t.has('male')?'M':t.has('female')?'F':'',alive:t.has('dead')?0:t.has('alive')?1:null}))
+}
+originalCatalogIds.clear();
+// Imported fictional profiles: explicit source data only; unknown traits stay unknown.
+for(const [id,name,gender,tags,work,year,source] of fictionalCatalog){
+ put(makeProfile(id,name,{real:false,public:true,gender,extra:tags?new Set(tags.split(',')):undefined,fictionImported:true,work,workYear:year,source,prior:source==='codex'?0.6:source==='film'?0.25:0}))
+}
+const publicCount=people.filter(p=>p.public&&p.real).length, fictionalCount=people.filter(p=>p.public&&!p.real).length;
+const relationLabels={self:'Yourself',parent:'One of your parents',sibling:'A sibling',grandparent:'A grandparent',child:'Your child',partner:'Your boyfriend, girlfriend or partner',family:'Another family member',friend:'A friend',colleague:'A colleague',classmate:'A classmate',acquaintance:'Someone you know'};
+const familyRoles=new Set(['parent','sibling','grandparent','child','family']);
+for(const [rel,name] of Object.entries(relationLabels))put(makeProfile('generic:'+rel,name,{real:true,private:true,rel,generic:true,prior:rel==='self'?2:0}));
+for(const [id,m] of Object.entries(memory))if(m&&m.type==='private'&&typeof m.name==='string'&&!byId.has(id))put(makeProfile(id,m.name,{real:true,private:true,rel:m.rel||'',prior:2.3}));
+// Migrate the previous version's saved names and unambiguous facts, without sending data anywhere.
+if(!parseStorage('who_v3_migrated',false)){
+ for(const old of parseStorage('who_learned_profiles',[])||[]){if(!old||typeof old.name!=='string')continue;
+  let p=byName.get(nameKey(old.name))?.[0];if(!p){p=makeProfile('local:'+nameKey(old.name),old.name,{real:undefined,prior:1.5});put(p)}
+  const m=memory[p.id]||{name:p.name,type:p.public?'public':'local',votes:{},wins:0};
+  for(const [k,v] of Object.entries(old.facts||{}))if(typeof v==='boolean'&&k!=='space'&&k!=='magic'&&k!=='super')m.votes[k]=[v?1:0,v?0:1];
+  memory[p.id]=m;
+ }
+ try{localStorage.setItem('who_v3_migrated','true');localStorage.setItem('who_v3_memory',JSON.stringify(memory))}catch{}
+}
+for(const [id,m] of Object.entries(memory))if(m&&m.type==='local'&&typeof m.name==='string'&&!byId.has(id))put(makeProfile(id,m.name,{real:m.real,prior:2.4}));
+const qs=[], qMap=new Map();
+function Q(id,text,fn,kind='general',prefer=1){const q={id,text,fn,kind,prefer};qs.push(q);qMap.set(id,q);return q}
+const yesNo=v=>v===true?1:v===false?-1:0;
+function tag(p,t){if(p.extra?.has(t)||p.tags?.has(t))return 1;if(p.role&&groupRoles[t])return -0.65;return 0}
+Q('self','Are you thinking of yourself?',p=>yesNo(p.private?p.rel==='self':false),'fixed');
+Q('personal','Is this someone you know personally (including yourself)?',p=>p.private?1:p.public?-0.9:0,'fixed');
+Q('fict','Is the person a fictional character?',p=>p.real===undefined?0:p.real?-1:1,'fixed');
+Q('real','Are you thinking of a real person or a fictional character?',p=>yesNo(p.real),'fixed');
+Q('male','Is the person a man or a boy?',p=>p.gender?p.gender==='M'?1:-1:0);
+Q('female','Is the person a woman or a girl?',p=>p.gender?p.gender==='F'?1:-1:0);
+Q('alive','Is the person alive today?',p=>p.real&&p.alive!==null&&p.alive!==undefined?(p.alive?0.9:-1):0);
+const broad={sport:'sports',music:'music or singing',film:'film or acting',politics:'politics',science:'science or inventions',art:'visual art or design',book:'writing',business:'business',royal:'royalty or nobility',football:'football (soccer)',basketball:'basketball',tennis:'tennis',racing:'motor racing',youtube:'YouTube',chef:'cooking',golf:'golf',boxing:'boxing',athletics:'track and field',tv:'TV',comic:'comedy',space:'space exploration',game:'video games',host:'presenting'};
+for(const [id,label] of Object.entries(broad))Q(id,'Is the person mainly known for '+label+'?',p=>tag(p,id),'public',1.15);
+for(const r of occupations)Q('role:'+r,'Is the person primarily known as '+article(roleNo[r]||r.toLowerCase())+(roleNo[r]||r.toLowerCase())+'?',p=>p.role?yesNo(p.role===r):0,'public',0.9);
+for(const c of birthCountries)Q('country:'+c,'Was the person born in '+(countryNo[c]||c)+'?',p=>p.country?yesNo(p.country===c):0,'public',1.05);
+for(const c of associationCountries)Q('associated:'+c,'Is the person associated with '+(countryNo[c]||c)+'?',p=>p.associated?.length?(p.associated.includes(c)?1:-0.5):p.country===c?0.8:0,'public',0.9);
+const regions={
+ nordic:['Norway','Sweden','Denmark','Finland','Iceland'],northAmerica:['United States','Canada','Mexico'],southAmerica:['Brazil','Argentina','Chile','Colombia','Peru','Uruguay','Paraguay','Venezuela','Ecuador','Bolivia'],eastAsia:['Japan','China','South Korea','North Korea','Taiwan','Hong Kong','Mongolia'],westernEurope:['United Kingdom','France','Germany','Spain','Portugal','Italy','Netherlands','Belgium','Ireland','Austria','Switzerland','Luxembourg']};
+for(const [k,arr] of Object.entries(regions)){const labels={nordic:'the Nordic countries',northAmerica:'North America',southAmerica:'South America',eastAsia:'East Asia',westernEurope:'Western or Southern Europe'};Q('region:'+k,'Was the person born in '+labels[k]+'?',p=>p.country?yesNo(arr.includes(p.country)):0,'public',1.1)}
+for(const y of [1500,1700,1800,1850,1900,1920,1940,1950,1960,1970,1980,1990,2000])Q('bornAfter:'+y,'Was the person born in '+y+' or later?',p=>Number.isFinite(p.birth)?yesNo(p.birth>=y):0,'public',1.1);
+for(const y of [1900,1950,2000,2010])Q('diedAfter:'+y,'Did the person die in '+y+' or later?',p=>Number.isFinite(p.death)?yesNo(p.death>=y):p.alive===1?-0.7:0,'public');
+for(const y of [20,40,60,80])Q('age:'+y,'Is or would the person be at least '+y+' years old?',p=>Number.isFinite(p.birth)?yesNo(new Date().getFullYear()-p.birth>=y):0,'public');
+for(const n of [20,40,70,100])Q('wiki:'+n,'Does the person have extensive international coverage (at least '+n+' Wikipedia language editions)?',p=>p.langs?yesNo(p.langs>=n):0,'public',0.25);
+const fiction={marvel:'from the Marvel universe',dc:'from the DC universe',hero:'a hero or superhero',villain:'a villain',animation:'from an animated series or film',magic:'associated with magic',super:'able to use superhuman powers',animal:'an animal',creature:'a non-human being',mask:'known for wearing a mask or helmet',young:'a child or teenager',adventure:'from an adventure or fantasy story',detective:'a detective',spy:'a spy',water:'associated with water or the sea',vehicle:'a vehicle'};
+for(const [id,label] of Object.entries(fiction))Q(id,'Is the character '+label+'?',p=>p.real?-1:p.extra?.has(id)?1:p.extra&&!p.fictionImported?-0.45:0,'fiction',1.35);
+Q('fictionGame','Is the character known from a video game?',p=>p.real?-1:p.extra?.has('game')?1:p.extra&&!p.fictionImported?-0.45:0,'fiction');
+Q('fictionFilm','Does the character appear in a film?',p=>p.real?-1:p.extra?.has('film')?1:p.extra&&!p.fictionImported?-0.45:0,'fiction');
+Q('fictionTV','Is the character known from a TV series?',p=>p.real?-1:p.extra?.has('tv')?1:p.extra&&!p.fictionImported?-0.45:0,'fiction');
+Q('fictionBook','Is the character known from a book?',p=>p.real?-1:p.extra?.has('book')?1:p.extra&&!p.fictionImported?-0.45:0,'fiction');
+const fictionDetails={comic:'a comic or manga',anime:'anime',starwars:'Star Wars',harrypotter:'Harry Potter',fantasy:'a fantasy film',scifi:'a science fiction film',horror:'a horror film',comedy:'a comedy film',action:'an action film',adventurework:'an adventure film',mystery:'a mystery film',romance:'a romance film',crime:'a crime film'};
+for(const [id,label] of Object.entries(fictionDetails))Q('fdetail:'+id,'Is the character known from '+label+'?',p=>p.real?-1:p.extra?.has(id)?1:0,'fiction');
+for(const y of [1950,1970,1980,1990,2000,2010])Q('fyear:'+y,'Was the film featuring the character released in '+y+' or later?',p=>Number.isFinite(p.workYear)?yesNo(p.workYear>=y):0,'fiction',0.85);
+Q('family','Is the person in your family?',p=>p.private&&p.rel?yesNo(familyRoles.has(p.rel)):p.public?-0.8:0,'personal',1.6);
+for(const [rel,label] of Object.entries({parent:'one of your parents',sibling:'your sibling',grandparent:'a grandparent',child:'your child',partner:'your boyfriend, girlfriend or partner',friend:'a friend of yours',colleague:'a colleague',classmate:'a classmate',acquaintance:'an acquaintance'}))Q('rel:'+rel,'Is the person '+label+'?',p=>p.private&&p.rel?yesNo(p.rel===rel):p.public?-0.8:0,'personal',1.35);
+const personalQuestions=[['older','Is the person older than you?'],['younger','Is the person younger than you?'],['adult','Is the person over 18?'],['over30','Is the person over 30?'],['over50','Is the person over 50?'],['sameHome','Does the person live with you?'],['sameCity','Does the person live in the same city as you?'],['norway','Does the person live in Norway?'],['daily','Do you see the person almost every day?'],['weekly','Do you speak at least once a week?'],['longKnown','Have you known the person for more than five years?'],['school','Did you meet at school or while studying?'],['work','Did you meet through work?'],['sport','Did you meet through sports?'],['online','Did you meet online?'],['football','Does the person like football (soccer)?'],['gaming','Does the person like video games?'],['music','Is the person particularly interested in music?'],['pets','Does the person have a pet?'],['glasses','Does the person usually wear glasses?'],['tall','Is the person taller than you?'],['car','Does the person often drive a car?'],['student','Is the person a student?'],['job','Is the person employed?'],['travel','Have you travelled together?'],['photo','Do you have photos of you together?'],['birthday','Do you know when the person\'s birthday is?'],['sameAge','Is the person around your age?'],['weekend','Do you usually meet on weekends?'],['nickname','Do you use a nickname for the person?']];
+for(const [k,text] of personalQuestions)Q('p:'+k,text,()=>0,'personal');
+for(const part of ['first','last']){
+ const label=part==='first'?'first name':'last name';
+ for(const letters of ['abcdefghijklm','abcdef','ghijklm','nopqr','stuvwxyz','abc','def','ghi','jklm','nop','qr','stu','vwxyz'])Q('name:'+part+':'+letters,'Does the '+label+' start with one of the letters '+letters.toUpperCase().split('').join(', ')+'?',p=>p.generic||!p[part]||!/^[a-z]/.test(p[part])?0:yesNo(letters.includes(p[part][0])),'name',0.8);
+ for(const letter of 'abcdefghijklmnopqrstuvwxyz')Q('name:'+part+':'+letter,'Does the '+label+' start with '+letter.toUpperCase()+'?',p=>p.generic||!p[part]||!/^[a-z]/.test(p[part])?0:yesNo(p[part][0]===letter),'name',0.75);
+}
+for(const n of [2,3,4])Q('nameWords:'+n,'Does the full name have at least '+n+' words?',p=>p.generic?0:yesNo(p.words>=n),'name',0.9);
+for(const n of [4,6,8])Q('nameLength:'+n,'Does the first name have at least '+n+' letters?',p=>p.generic?0:yesNo((p.first.match(/\p{L}/gu)||[]).length>=n),'name',0.9);
+// Supplemental name clues only for fictional characters.
+for(const part of ['first','last']){
+ const label=part==='first'?'first name':'last name';
+ for(const letters of ['abcdefghijklm','nopqrstuvwxyz','abcdef','ghijklm','nopqr','stuvwxyz'])Q('fname:'+part+':second:'+letters,'Is the second letter of the '+label+' one of '+letters.toUpperCase().split('').join(', ')+'?',p=>p.generic||!p[part]||p[part].length<2||!/^[a-z]$/.test(p[part][1])?0:yesNo(letters.includes(p[part][1])),'name',0.8).fictionOnly=true;
+ for(const letters of ['abcdefghijklm','nopqrstuvwxyz','abcdef','ghijklm','nopqr','stuvwxyz'])Q('fname:'+part+':end:'+letters,'Does the '+label+' end with one of '+letters.toUpperCase().split('').join(', ')+'?',p=>p.generic||!p[part]||!/^[a-z]$/.test(p[part].at(-1))?0:yesNo(letters.includes(p[part].at(-1))),'name',0.8).fictionOnly=true;
+}
+for(const part of ['first','last']){
+ const label=part==='first'?'first name':'last name';
+ for(const letter of 'aeiournstlmdkbh')Q('fname:contains:'+part+':'+letter,'Does the '+label+' contain the letter '+letter.toUpperCase()+'?',p=>p.generic||!p[part]?0:yesNo(p[part].includes(letter)),'name',0.7).fictionOnly=true;
+}
+function value(p,q){
+ if(q.kind==='name'&&!p.last&&(/^(?:name|fname):last:/.test(q.id)||q.id.startsWith('fname:contains:last:')))return 0;
+ const votes=memory[p.id]?.votes?.[q.id];
+ if(Array.isArray(votes)&&votes[0]!==votes[1]){const sum=votes[0]+votes[1];if(sum>0)return (votes[0]-votes[1])/sum}
+ return q.fn(p);
+}
+const FIRST_LIMIT=30,MAX=50;
+let nextGuessAt=0,earlyResult=false;
+let confirmedRel=null;let round=[],scores=new Float64Array(0),order=[],answers=[],asked=new Set(),current=null,limit=FIRST_LIMIT,rejected=new Set(),shown=null,done=false,mode='public';
+function calcMode(){
+ const map=Object.fromEntries(answers.map(a=>[a.q.id,a.a]));
+ if(map.real==='no'||map.fict==='yes'||map.fict==='probably')return 'fiction';
+ return map.self==='yes'||map.self==='probably'||map.personal==='yes'||map.personal==='probably'?'personal':map.fict==='yes'||map.fict==='probably'?'fiction':'public';
+}
+function rank(){order.sort((a,b)=>scores[b]-scores[a]||a-b)}
+function initial(p){return p.prior+Math.min(2,Math.log1p(memory[p.id]?.wins||0))+(p.private?-1.5:0)}
+function apply(q,a){
+ if(a==='unknown')return;
+ const dir=a==='yes'||a==='probably'?1:-1,strength=a==='yes'||a==='no'?1:0.45;
+ for(let i=0;i<round.length;i++){
+  let v=value(round[i],q)*dir;if(!v)continue;
+  const strong=q.kind==='fixed'?2.8:q.kind==='name'?1.25:1;
+  scores[i]+=(v>0?0.8*v:3.0*v)*strength*strong;
+ }
+}
+function resetScores(){scores=Float64Array.from(round,initial);for(const a of answers)apply(a.q,a.a);rank()}
+// Relative confidence is a ranking heuristic, not a calibrated probability.
+// Do not guess early on popularity alone or on a string of skipped answers.
+function earlyGuess(){
+ if(answers.length<nextGuessAt)return null;
+ const self=answers.find(x=>x.q.id==='self');
+ if(self?.a==='yes'&&mode==='personal'){
+  const p=byId.get('generic:self');
+  if(p&&!rejected.has(p.id))return p;
+ }
+ const facts=answers.filter(x=>x.q.kind!=='fixed'&&x.a!=='unknown');
+ if(facts.length<5)return null;
+ let best=null,bestScore=-Infinity,second=-Infinity,total=0;
+ for(const i of order){
+  const p=round[i];
+  if(!eligible(p)||rejected.has(p.id))continue;
+  if(!best){best=p;bestScore=scores[i];total=1;continue}
+  if(second===-Infinity)second=scores[i];
+  total+=Math.exp(scores[i]-bestScore);
+ }
+ if(!best||best.generic||bestScore-second<3||1/total<0.90)return null;
+ let matched=0,conflicts=0;
+ for(const {q,a} of facts){
+  const dir=a==='yes'||a==='probably'?1:-1;
+  const v=value(best,q)*dir;
+  if(v>=0.6&&(a==='yes'||a==='no'))matched++;
+  if(v<=-0.6&&(a==='yes'||a==='no'))conflicts++;
+ }
+ return matched>=4&&conflicts===0?best:null;
+}
+function pick(){
+ if(!asked.has('real'))return qMap.get('real');
+ const first=answers.find(a=>a.q.id==='real')?.a;
+ if(first==='unknown'&&!asked.has('fict'))return qMap.get('fict');
+ if(mode!=='fiction'){for(const id of ['self','personal'])if(!asked.has(id))return qMap.get(id);}
+ const eligibleTop=order.filter(i=>eligible(round[i])&&!rejected.has(round[i].id)).slice(0,900);const top=eligibleTop.length?eligibleTop:order.slice(0,900),max=scores[top[0]],sample=top.map(i=>[round[i],Math.exp(Math.max(-18,scores[i]-max))]),total=sample.reduce((s,x)=>s+x[1],0);
+ const countNames=answers.filter(x=>x.q.kind==='name').length;
+ let best=null,bestScore=-Infinity;
+ for(const q of qs){
+  if(asked.has(q.id)||q.kind==='fixed')continue;
+  if(mode==='personal'&&['public','fiction'].includes(q.kind))continue;
+  if(mode==='fiction'&&['personal','public'].includes(q.kind))continue;
+  if(mode==='public'&&['personal','fiction'].includes(q.kind))continue;
+  if(q.kind==='name'&&(answers.length<(mode==='fiction'?3:9)||countNames>=(mode==='fiction'?26:16)))continue;
+  if(q.fictionOnly&&mode!=='fiction')continue;
+  if(mode==='personal'&&q.kind==='name'&&answers.length<15)continue;
+  let y=0,n=0;for(const [p,w] of sample){let v=value(p,q);if(v>0)y+=w*v;else n-=w*v}
+  const known=y+n,prob=known?y/known:0.5;
+  const entropy=prob>0&&prob<1?-prob*Math.log2(prob)-(1-prob)*Math.log2(1-prob):0;
+  // Prefer useful high-coverage splits; fallback to relevant unanswered questions.
+  let score=entropy*Math.sqrt(known/total)*q.prefer;
+  if(mode==='personal'&&q.kind==='personal')score+=0.025;
+  if(mode==='fiction'&&q.kind==='fiction')score+=0.025;
+  if(q.kind==='name')score*=0.8;
+  if(q.id==='real')score-=0.015;
+  if(score>bestScore){bestScore=score;best=q}
+ }
+ return best||qs.find(q=>!asked.has(q.id));
+}
+function renderAnswerChoices(){
+ $('nameHint').style.display=current?.kind==='name'?'block':'none';
+ const first=current?.id==='real';
+ const labels={yes:first?'Real person':'Yes',no:first?'Fictional character':'No',probably:'Probably',probablyNot:'Probably not',unknown:'I don\'t know'};
+ for(const b of $('answers').querySelectorAll('[data-a]')){
+  const a=b.dataset.a;b.style.display=first&&(a==='probably'||a==='probablyNot'||a==='unknown')?'none':'';
+  b.lastChild.textContent=labels[a];
+ }
+ $('skip').style.display=first?'none':'';
+}
+function displayQuestion(){
+ current=pick();
+ if(!current){finish();return}
+ renderAnswerChoices();$('q').textContent=current.text;$('step').textContent='QUESTION '+(answers.length+1);
+ const max=scores[order[0]];let competitive=0;for(const s of scores)if(s>=max-5)competitive++;
+ $('count').textContent=fmt(competitive)+' strong possibilities';$('fill').style.width=(answers.length/limit*100)+'%';$('back').disabled=!answers.length;
+}
+function start(){
+ round=people.slice();order=round.map((_,i)=>i);answers=[];asked=new Set();rejected=new Set();limit=FIRST_LIMIT;mode='public';done=false;shown=null;confirmedRel=null;nextGuessAt=0;earlyResult=false;resetScores();
+ $('intro').style.display='none';$('result').style.display='none';$('game').style.display='block';$('addBox').style.display='none';$('newName').value='';$('saveStatus').textContent='';displayQuestion();
+}
+function answer(a){if(!current||done)return;answers.push({q:current,a});asked.add(current.id);mode=calcMode();apply(current,a);rank();current=null;const candidate=earlyGuess();if(candidate)finish(candidate,true);else if(answers.length>=limit)finish();else displayQuestion()}
+function undo(){if(!answers.length)return;const last=answers.pop();asked.delete(last.q.id);mode=calcMode();resetScores();current=last.q;renderAnswerChoices();$('q').textContent=current.text;$('step').textContent='QUESTION '+(answers.length+1);$('fill').style.width=(answers.length/limit*100)+'%';$('back').disabled=!answers.length;$('count').textContent='Evaluating '+fmt(round.length)+' candidates'}
+function relationFromRound(){if(confirmedRel)return confirmedRel;const map=Object.fromEntries(answers.map(x=>[x.q.id,x.a]));if(map.self==='yes')return 'self';for(const rel of Object.keys(relationLabels))if(map['rel:'+rel]==='yes')return rel;if(map.family==='yes')return 'family';return 'acquaintance'}
+function eligible(p){return mode==='personal'?p.private||(!p.public&&!p.generic):mode==='fiction'?p.real!==true&&!p.private:!p.private&&p.real!==false}
+function candidates(){let list=order.map(i=>round[i]).filter(p=>eligible(p)&&!rejected.has(p.id));if(mode==='personal'&&!rejected.has('generic:self')&&answers.some(a=>a.q.id==='self'&&a.a==='yes'))list=list.filter(p=>p.rel==='self');return list}
+function label(p){return p.name+(p.fictionImported&&p.work?' – '+p.work:'')+((p.role||p.birth)&&(byName.get(nameKey(p.name))?.length>1)?' – '+(roleNo[p.role]||p.role||'born')+(p.birth?' ('+p.birth+')':''):'')}
+function showGuess(p){
+ confirmedRel=null;shown=p||null;$('addBox').style.display='none';$('saveStatus').textContent='';$('right').disabled=!p;$('wrong').disabled=!p;
+ $('guess').textContent=p?label(p):'I need a little help';
+ $('confidence').textContent='After '+answers.length+' questions'+(earlyResult?' · Early guess':'')+(p?.generic&&p.rel!=='self'?' · Relationship':p?.private&&!p.generic?' · Learned locally':'');
+ $('resultText').textContent=p?.generic?'Is this your relationship to the person you are thinking of? I can learn their name if you want.':p?'Did I guess who you were thinking of?':'Enter the name below so WHO can learn.';
+ $('right').textContent=p?.generic&&p.rel!=='self'?'Yes, correct relationship':'Yes, correct!';
+ $('alternatives').replaceChildren();
+ const alts=candidates().filter(x=>x!==p).slice(0,5);for(const alt of alts){const b=document.createElement('button');b.className='secondary';b.textContent=label(alt);b.onclick=()=>{if(shown)rejected.add(shown.id);showGuess(alt)};$('alternatives').append(b)}
+ if(!p)$('addBox').style.display='block';
+}
+function finish(candidate=null,early=false){
+ done=true;earlyResult=early;current=null;$('game').style.display='none';$('result').style.display='block';$('fill').style.width='100%';$('more').disabled=answers.length>=MAX;$('more').style.display=answers.length>=MAX?'none':'inline-block';$('manual').style.display='inline-block';$('save').disabled=false;showGuess(candidate||candidates()[0])
+}
+function continueQuestions(){
+ if(answers.length>=MAX)return;
+ if(answers.length>=limit)limit=Math.min(MAX,answers.length+5);
+ nextGuessAt=answers.length+3;earlyResult=false;done=false;shown=null;confirmedRel=null;
+ $('result').style.display='none';$('game').style.display='block';displayQuestion();
+}
+function learn(p,win=true){
+ const m=memory[p.id]||{name:p.name,type:p.private?'private':p.public?'public':'local',rel:p.rel||'',real:p.real,votes:{},wins:0};
+ if(!m.votes)m.votes={};m.real=p.real;
+ for(const {q,a} of answers){if(a!=='yes'&&a!=='no')continue;
+  if(p.public&&(q.id==='self'||q.id==='personal'||q.kind==='personal'))continue;
+  const v=m.votes[q.id]||[0,0];v[a==='yes'?0:1]++;m.votes[q.id]=v}
+ if(win)m.wins=(m.wins||0)+1;memory[p.id]=m;return persist();
+}
+function showAdd(){ $('addBox').style.display='block';$('save').disabled=false;$('newName').focus()}
+$('start').onclick=start;$('again').onclick=start;$('answers').onclick=e=>{const b=e.target.closest('[data-a]');if(b)answer(b.dataset.a)};$('back').onclick=undo;$('skip').onclick=()=>answer('unknown');
+$('wrong').onclick=()=>{
+ if(shown)rejected.add(shown.id);
+ $('right').disabled=true;$('wrong').disabled=true;
+ $('resultText').textContent='I guessed wrong! Enter the correct person below, or continue with more questions.';
+ showAdd();
+};
+$('manual').onclick=showAdd;
+$('more').onclick=continueQuestions;
+$('right').onclick=()=>{
+ if(!shown)return;
+ const p=shown;
+ if(p.generic&&p.rel!=='self'){confirmedRel=p.rel;$('resultText').textContent='I found the correct relationship! You can teach me the name or a nickname.';showAdd();return}
+ const ok=p.generic?true:learn(p);$('confidence').textContent='Correct answer!';$('resultText').textContent=ok?'Fantastic! WHO got it right.'+(p.generic?'':' Your answers are saved for the next round.'):'Correct! However, storage is blocked in your browser.';$('right').disabled=true;$('wrong').disabled=true;$('more').disabled=true;$('alternatives').replaceChildren();
+};
+$('save').onclick=()=>{
+ const name=$('newName').value.trim();if(!name){$('saveStatus').textContent='Enter a name or nickname first.';return}
+ const rel=relationFromRound();let p;
+ if(mode==='personal'){
+  const id='private:'+nameKey(name)+':'+rel;p=byId.get(id);
+  if(!p){p=makeProfile(id,name,{private:true,real:true,rel,prior:2.3});put(p)}
+ }else{
+  const matches=(byName.get(nameKey(name))||[]).filter(x=>!x.private&&(mode==='fiction'?x.real!==true:x.real!==false));
+  if(matches.length===1)p=matches[0];else if(matches.length>1)p=matches.sort((a,b)=>scores[round.indexOf(b)]-scores[round.indexOf(a)])[0];
+  else{p=makeProfile('local:'+nameKey(name),name,{real:mode!=='fiction',prior:2.4});put(p)}
+ }
+ const ok=learn(p);$('saveStatus').textContent=ok?'Saved! WHO will remember “'+p.name+'” and your answers in the next round.':'Could not save permanently. Export your memory before closing this page.';$('save').disabled=true;$('right').disabled=true;$('wrong').disabled=true;$('more').disabled=true;$('alternatives').replaceChildren();updateStatus();
+};
+$('newName').addEventListener('keydown',e=>{if(e.key==='Enter'&&!$('save').disabled)$('save').click()});
+function updateStatus(){$('dbStatus').textContent=fmt(publicCount)+' real people · '+fmt(fictionalCount)+' fictional characters · '+fmt(qs.length)+' questions · offline';updateMemory()}
+function updateMemory(msg){$('memoryCount').textContent=' · '+Object.keys(memory).length+' learned profiles';if(msg)$('memoryMessage').textContent=msg}
+$('memory').onclick=()=>{$('memoryPanel').hidden=!$('memoryPanel').hidden};
+$('exportMemory').onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(memory,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='WHO_memory.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+$('importMemory').onchange=async e=>{
+ try{const f=e.target.files[0];if(!f)return;if(f.size>5e6)throw Error('The file is too large.');const imported=JSON.parse(await f.text());if(!imported||Array.isArray(imported)||typeof imported!=='object')throw Error('Invalid file.');
+  for(const [id,m] of Object.entries(imported)){
+   if(!m||typeof m.name!=='string'||m.name.length>120||!['public','private','local'].includes(m.type)||!m.votes||typeof m.votes!=='object'||['__proto__','constructor','prototype'].includes(id))continue;
+   const votes={};for(const [k,v] of Object.entries(m.votes))if(qMap.has(k)&&Array.isArray(v)&&v.length===2&&v.every(x=>Number.isInteger(x)&&x>=0&&x<=100000))votes[k]=v;
+   memory[id]={name:m.name,type:m.type,rel:relationLabels[m.rel]?m.rel:'',real:typeof m.real==='boolean'?m.real:undefined,votes,wins:Math.max(0,Math.min(100000,Number(m.wins)||0))};
+   if(!byId.has(id)&&m.type!=='public')put(makeProfile(id,m.name,{real:m.type==='private'?true:memory[id].real,private:m.type==='private',rel:memory[id].rel,prior:2.3}));
+  }
+  updateMemory(persist()?'Memory imported.':'Imported for this session, but permanent storage failed.');
+ }catch(err){updateMemory('Import failed: '+err.message)}finally{e.target.value=''}
+};
+$('clearMemory').onclick=()=>{if(!confirm('Do you want to delete all locally learned data in WHO on this device?'))return;memory={};try{localStorage.removeItem('who_v3_memory');localStorage.removeItem('who_learned_profiles');localStorage.removeItem('who_extra');location.reload()}catch{updateMemory('Stored data could not be deleted.')}};
+updateStatus();
+
+</script></body></html>
