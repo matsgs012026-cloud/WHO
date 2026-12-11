@@ -17,8 +17,8 @@ h2{font-size:clamp(28px,5vw,42px);line-height:1.1;margin:0 0 12px}.lead{color:va
 <section class="panel">
 <div class="intro" id="intro"><div class="orb">✦</div><div class="credit" style="display:inline-block;margin:-8px auto 24px">Developed by Mats Skulstad</div><h2>I will try to guess<br>who you are thinking of.</h2><p class="lead">Think of a famous person, a historical figure, a fictional character – or yourself, a friend or a family member. Answer the questions. WHO will guess as soon as one candidate clearly stands out.</p><button class="primary" id="start">Start game →</button><div class="mini" id="dbStatus">Preparing the database …</div></div>
 <div class="game" id="game"><div class="bar"><div class="fill" id="fill"></div></div><div class="meta"><span id="step">QUESTION 1</span><span id="count">Candidates in the database</span></div><div class="question" id="q"></div><p id="nameHint" style="display:none;color:var(--muted);font-size:13px;text-align:center;margin:0 0 12px">Does the person or character have only one name? Treat it as the first name and choose “I don't know” for questions about the last name.</p><div class="answers" id="answers">
-<button class="answer" data-a="yes"><span class="symbol">✓</span>Yes</button><button class="answer" data-a="no"><span class="symbol">✕</span>No</button><button class="answer" data-a="probably"><span class="symbol">~</span>Probably</button><button class="answer" data-a="probablyNot"><span class="symbol">≈</span>Probably not</button><button class="answer" data-a="unknown"><span class="symbol">?</span>I don't know</button></div><div class="actions"><button class="secondary" id="back">← Previous</button><button class="secondary" id="skip">Skip →</button></div></div>
-<div class="result" id="result"><div style="font-size:58px">🔮</div><div style="font-size:12px;letter-spacing:2px;color:var(--muted)">WHO THINKS YOU ARE THINKING OF</div><div class="guess" id="guess"></div><div class="confidence" id="confidence"></div><p id="resultText">Did I guess correctly?</p><div class="resultActions"><button class="primary" id="right">Yes, correct!</button><button class="secondary" id="wrong">No, wrong</button><button class="secondary" id="more">More questions</button><button class="secondary" id="again">Play again</button></div><div id="alternatives" class="alternatives"></div><button class="secondary" id="manual" style="margin-top:14px">None of these – teach WHO</button><div class="no" id="addBox"><p><label for="newName"><strong>Who were you thinking of?</strong></label></p><p>Enter the name below. WHO remembers the name and your definite answers from this round for future games.</p><input id="newName" maxlength="120" autocomplete="off" placeholder="Who were you thinking of?" aria-label="Who were you thinking of?"><button class="primary" id="save">Save and teach WHO</button><p id="saveStatus" role="status"></p></div></div>
+<button class="answer" data-a="yes"><span class="symbol">✓</span>Yes</button><button class="answer" data-a="no"><span class="symbol">✕</span>No</button><button class="answer" data-a="probably"><span class="symbol">~</span>Probably</button><button class="answer" data-a="probablyNot"><span class="symbol">≈</span>Probably not</button><button class="answer" data-a="unknown"><span class="symbol">?</span>I don't know</button></div><div class="actions"><button class="secondary" id="back">← Previous</button><button class="secondary" id="guessNow" hidden>Guess now</button><button class="secondary" id="skip">Skip →</button></div></div>
+<div class="result" id="result"><div style="font-size:58px">🔮</div><div style="font-size:12px;letter-spacing:2px;color:var(--muted)">WHO THINKS YOU ARE THINKING OF</div><div class="guess" id="guess"></div><div class="confidence" id="confidence"></div><p id="resultText">Did I guess correctly?</p><div class="resultActions"><button class="primary" id="right">Yes, correct!</button><button class="secondary" id="wrong">No, wrong</button><button class="secondary" id="more">More questions</button><button class="secondary" id="again">Play again</button></div><div id="alternatives" class="alternatives"></div><div class="no" id="addBox" style="display:block;border-top:1px solid var(--line);padding-top:18px"><p><label for="newName"><strong>Who were you thinking of?</strong></label></p><p>If my guess is wrong, enter the correct name or nickname. WHO learns from your answers and remembers them in this browser for future games.</p><input id="newName" maxlength="120" autocomplete="off" placeholder="Who were you thinking of?" aria-label="Who were you thinking of?"><button class="primary" id="save">Save and teach WHO</button><p id="saveStatus" role="status"></p></div></div>
 </section><p class="note">WHO works offline. Biographical data: <a href="https://pantheon.world/data/datasets" target="_blank" rel="noopener">Pantheon 2.0 (2025)</a>, Datawheel, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Adapted: selected biographical fields, normalization and original characters. Reference: Yu et al. (2016), Scientific Data 2:150075, doi:10.1038/sdata.2015.75. Additional dataset: <a href="https://doi.org/10.17632/2sfz4tt88g.1" target="_blank" rel="noopener">AgeDataset</a>, Issa and Rahimberdi Annamoradnejad (2022), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. 200,000 additional historical profiles; names, ages, occupations and country associations have been normalized, and country association is not treated as country of birth. Birth countries refer to present-day geographical boundaries, not necessarily citizenship. Data may be incomplete or outdated. Fictional characters: <a href="https://huggingface.co/datasets/Pclanglais/AllWikidataCharacters" target="_blank" rel="noopener">AllWikidataCharacters / Wikidata (CC0)</a>; <a href="https://comicbookco.com/codex/data/characters/" target="_blank" rel="noopener">Comic Book Co Codex (CC BY 4.0)</a>; <a href="https://www.cs.cmu.edu/~ark/personas/" target="_blank" rel="noopener">CMU Movie Summary Corpus</a>, Bamman, O’Connor and Smith (2013), CC BY-SA. Selection, deduplication and normalization. Many characters have only a name or limited attributes. Film characters are inferred from narrative film genres and their credited roles; some portrayals may be based on real people. Distinct source IDs and film titles distinguish namesakes. Individual entries have not all been manually verified.</p><div class="note"><button class="secondary" id="memory">My local memory</button><span id="memoryCount"></span></div><div id="memoryPanel" class="note" hidden><p>WHO remembers information only on this device. You may use nicknames. Do not enter sensitive information about other people.</p><button class="secondary" id="exportMemory">Export memory</button> <label class="secondary" style="cursor:pointer">Import memory<input id="importMemory" type="file" accept="application/json,.json" hidden></label> <button class="secondary" id="clearMemory">Clear local memory</button><p id="memoryMessage" role="status"></p></div>
 </main>
 <script src="catalog_part0.js"></script>
@@ -122,11 +122,18 @@ for(const [id,label] of Object.entries(fictionDetails))Q('fdetail:'+id,'Is the c
 for(const y of [1950,1970,1980,1990,2000,2010])Q('fyear:'+y,'Was the film featuring the character released in '+y+' or later?',p=>Number.isFinite(p.workYear)?yesNo(p.workYear>=y):0,'fiction',0.85);
 Q('family','Is the person in your family?',p=>p.private&&p.rel?yesNo(familyRoles.has(p.rel)):p.public?-0.8:0,'personal',1.6);
 for(const [rel,label] of Object.entries({parent:'one of your parents',sibling:'your sibling',grandparent:'a grandparent',child:'your child',partner:'your boyfriend, girlfriend or partner',friend:'a friend of yours',colleague:'a colleague',classmate:'a classmate',acquaintance:'an acquaintance'}))Q('rel:'+rel,'Is the person '+label+'?',p=>p.private&&p.rel?yesNo(p.rel===rel):p.public?-0.8:0,'personal',1.35);
+// Relationship follow-ups are asked only in the relevant family branch.
+const familyDetailQuestions={
+ childOnly:'Is this your only child?',childYoungest:'Is this your youngest child?',childOldest:'Is this your oldest child?',childMiddle:'Is this one of your middle children?',childTwin:'Is this child a twin?',childTwinOlder:'Was this child born first among the twins?',childTwinYounger:'Was this child born second among the twins?',childSon:'Is this your son?',childDaughter:'Is this your daughter?',
+ siblingBrother:'Is this your brother?',siblingSister:'Is this your sister?',siblingTwin:'Is this your twin sibling?',siblingTwinOlder:'Were they born before you?',siblingTwinYounger:'Were they born after you?',siblingYounger:'Is this sibling younger than you?',siblingOlder:'Is this sibling older than you?',siblingOnly:'Is this your only sibling?',siblingYoungest:'Is this your youngest sibling?',siblingOldest:'Is this your oldest sibling?',siblingMiddle:'Is this one of your middle siblings?'
+};
+for(const [id,question] of Object.entries(familyDetailQuestions))Q('familyDetail:'+id,question,p=>0,'familyDetail',1.6);
 const personalQuestions=[['older','Is the person older than you?'],['younger','Is the person younger than you?'],['adult','Is the person over 18?'],['over30','Is the person over 30?'],['over50','Is the person over 50?'],['sameHome','Does the person live with you?'],['sameCity','Does the person live in the same city as you?'],['norway','Does the person live in Norway?'],['daily','Do you see the person almost every day?'],['weekly','Do you speak at least once a week?'],['longKnown','Have you known the person for more than five years?'],['school','Did you meet at school or while studying?'],['work','Did you meet through work?'],['sport','Did you meet through sports?'],['online','Did you meet online?'],['football','Does the person like football (soccer)?'],['gaming','Does the person like video games?'],['music','Is the person particularly interested in music?'],['pets','Does the person have a pet?'],['glasses','Does the person usually wear glasses?'],['tall','Is the person taller than you?'],['car','Does the person often drive a car?'],['student','Is the person a student?'],['job','Is the person employed?'],['travel','Have you travelled together?'],['photo','Do you have photos of you together?'],['birthday','Do you know when the person\'s birthday is?'],['sameAge','Is the person around your age?'],['weekend','Do you usually meet on weekends?'],['nickname','Do you use a nickname for the person?']];
 for(const [k,text] of personalQuestions)Q('p:'+k,text,()=>0,'personal');
+const letterRange=letters=>letters[0].toUpperCase()+'–'+letters.at(-1).toUpperCase();
 for(const part of ['first','last']){
  const label=part==='first'?'first name':'last name';
- for(const letters of ['abcdefghijklm','abcdef','ghijklm','nopqr','stuvwxyz','abc','def','ghi','jklm','nop','qr','stu','vwxyz'])Q('name:'+part+':'+letters,'Does the '+label+' start with one of the letters '+letters.toUpperCase().split('').join(', ')+'?',p=>p.generic||!p[part]||!/^[a-z]/.test(p[part])?0:yesNo(letters.includes(p[part][0])),'name',0.8);
+ for(const letters of ['abcdefghijklm','abcdef','ghijklm','nopqr','stuvwxyz','abc','def','ghi','jklm','nop','qr','stu','vwxyz','abcd','efgh','ijkl','mnop','qrst','uvwx','yz'])Q('name:'+part+':'+letters,'Does the '+label+' start with a letter in the range '+letterRange(letters)+'?',p=>p.generic||!p[part]||!/^[a-z]/.test(p[part])?0:yesNo(letters.includes(p[part][0])),'name',0.8);
  for(const letter of 'abcdefghijklmnopqrstuvwxyz')Q('name:'+part+':'+letter,'Does the '+label+' start with '+letter.toUpperCase()+'?',p=>p.generic||!p[part]||!/^[a-z]/.test(p[part])?0:yesNo(p[part][0]===letter),'name',0.75);
 }
 for(const n of [2,3,4])Q('nameWords:'+n,'Does the full name have at least '+n+' words?',p=>p.generic?0:yesNo(p.words>=n),'name',0.9);
@@ -134,8 +141,8 @@ for(const n of [4,6,8])Q('nameLength:'+n,'Does the first name have at least '+n+
 // Supplemental name clues only for fictional characters.
 for(const part of ['first','last']){
  const label=part==='first'?'first name':'last name';
- for(const letters of ['abcdefghijklm','nopqrstuvwxyz','abcdef','ghijklm','nopqr','stuvwxyz'])Q('fname:'+part+':second:'+letters,'Is the second letter of the '+label+' one of '+letters.toUpperCase().split('').join(', ')+'?',p=>p.generic||!p[part]||p[part].length<2||!/^[a-z]$/.test(p[part][1])?0:yesNo(letters.includes(p[part][1])),'name',0.8).fictionOnly=true;
- for(const letters of ['abcdefghijklm','nopqrstuvwxyz','abcdef','ghijklm','nopqr','stuvwxyz'])Q('fname:'+part+':end:'+letters,'Does the '+label+' end with one of '+letters.toUpperCase().split('').join(', ')+'?',p=>p.generic||!p[part]||!/^[a-z]$/.test(p[part].at(-1))?0:yesNo(letters.includes(p[part].at(-1))),'name',0.8).fictionOnly=true;
+ for(const letters of ['abcdefghijklm','nopqrstuvwxyz','abcdef','ghijklm','nopqr','stuvwxyz'])Q('fname:'+part+':second:'+letters,'Is the second letter of the '+label+' in the range '+letterRange(letters)+'?',p=>p.generic||!p[part]||p[part].length<2||!/^[a-z]$/.test(p[part][1])?0:yesNo(letters.includes(p[part][1])),'name',0.8).fictionOnly=true;
+ for(const letters of ['abcdefghijklm','nopqrstuvwxyz','abcdef','ghijklm','nopqr','stuvwxyz'])Q('fname:'+part+':end:'+letters,'Does the '+label+' end with a letter in the range '+letterRange(letters)+'?',p=>p.generic||!p[part]||!/^[a-z]$/.test(p[part].at(-1))?0:yesNo(letters.includes(p[part].at(-1))),'name',0.8).fictionOnly=true;
 }
 for(const part of ['first','last']){
  const label=part==='first'?'first name':'last name';
@@ -169,43 +176,127 @@ function apply(q,a){
 function resetScores(){scores=Float64Array.from(round,initial);for(const a of answers)apply(a.q,a.a);rank()}
 // Relative confidence is a ranking heuristic, not a calibrated probability.
 // Do not guess early on popularity alone or on a string of skipped answers.
+function roundAnswer(id){return answers.find(x=>x.q.id===id)?.a}
+function detailAnswer(id){return roundAnswer('familyDetail:'+id)}
+function confirmedFamilyRole(){return roundAnswer('rel:child')==='yes'?'child':roundAnswer('rel:sibling')==='yes'?'sibling':null}
+function pendingFamilyQuestion(){
+ if(mode!=='personal'||roundAnswer('self')==='yes')return null;
+ const rel=confirmedFamilyRole();
+ const need=ids=>ids.map(id=>qMap.get(id)).find(q=>!asked.has(q.id));
+ const detail=ids=>need(ids.map(id=>'familyDetail:'+id));
+ if(rel==='child'){
+  let ids=['childOnly'];
+  if(detailAnswer('childOnly')!=='yes'){
+   ids.push('childYoungest');
+   if(detailAnswer('childYoungest')!=='yes')ids.push('childOldest');
+   if(detailAnswer('childYoungest')!=='yes'&&detailAnswer('childOldest')!=='yes')ids.push('childMiddle');
+   ids.push('childTwin');
+   if(detailAnswer('childTwin')==='yes'){
+    ids.push('childTwinOlder');
+    if(detailAnswer('childTwinOlder')!=='yes')ids.push('childTwinYounger');
+   }
+  }
+  ids.push('childSon');
+  if(detailAnswer('childSon')!=='yes')ids.push('childDaughter');
+  return detail(ids);
+ }
+ if(rel==='sibling'){
+  let ids=['siblingBrother'];
+  if(detailAnswer('siblingBrother')!=='yes')ids.push('siblingSister');
+  ids.push('siblingTwin');
+  if(detailAnswer('siblingTwin')==='yes'){
+   ids.push('siblingTwinOlder');
+   if(detailAnswer('siblingTwinOlder')!=='yes')ids.push('siblingTwinYounger');
+  }else{
+   ids.push('siblingYounger');
+   if(detailAnswer('siblingYounger')!=='yes')ids.push('siblingOlder');
+  }
+  ids.push('siblingOnly');
+  if(detailAnswer('siblingOnly')!=='yes'){
+   ids.push('siblingYoungest');
+   if(detailAnswer('siblingYoungest')!=='yes')ids.push('siblingOldest');
+   if(detailAnswer('siblingYoungest')!=='yes'&&detailAnswer('siblingOldest')!=='yes')ids.push('siblingMiddle');
+  }
+  return detail(ids);
+ }
+ if(!asked.has('family'))return qMap.get('family');
+ if(roundAnswer('family')==='yes'&&!['parent','grandparent','child','sibling'].some(r=>roundAnswer('rel:'+r)==='yes')){
+  return need(['rel:child','rel:sibling','rel:parent','rel:grandparent']);
+ }
+ return null;
+}
+function familyDescription(rel){
+ const yes=id=>detailAnswer(id)==='yes';
+ if(rel==='child'){
+  let age=yes('childOnly')?'only':yes('childYoungest')?'youngest':yes('childOldest')?'oldest':yes('childMiddle')?'middle':'';
+  let role=yes('childSon')?'son':yes('childDaughter')?'daughter':'child';
+  let twin=yes('childTwin')?(yes('childTwinOlder')?' (the older twin)':yes('childTwinYounger')?' (the younger twin)':' (a twin)'):'';
+  return ['Your',age,role].filter(Boolean).join(' ')+twin;
+ }
+ if(rel==='sibling'){
+  let age=yes('siblingYoungest')?'youngest':yes('siblingOldest')?'oldest':yes('siblingMiddle')?'middle':!yes('siblingTwin')&&yes('siblingYounger')?'younger':!yes('siblingTwin')&&yes('siblingOlder')?'older':yes('siblingOnly')?'only':'';
+  let role=yes('siblingBrother')?'brother':yes('siblingSister')?'sister':'sibling';
+  let twin=yes('siblingTwin')?(yes('siblingTwinOlder')?' (born first)':yes('siblingTwinYounger')?' (born second)':''):'';
+  return ['Your',age,yes('siblingTwin')?'twin':'',role].filter(Boolean).join(' ')+twin;
+ }
+ return relationLabels[rel];
+}
 function earlyGuess(){
+ if(pendingFamilyQuestion())return null;
  if(answers.length<nextGuessAt)return null;
  const self=answers.find(x=>x.q.id==='self');
  if(self?.a==='yes'&&mode==='personal'){
   const p=byId.get('generic:self');
   if(p&&!rejected.has(p.id))return p;
  }
- const facts=answers.filter(x=>x.q.kind!=='fixed'&&x.a!=='unknown');
- if(facts.length<5)return null;
- let best=null,bestScore=-Infinity,second=-Infinity,total=0;
+ const rel=confirmedFamilyRole();
+ if(rel&&mode==='personal'){
+  const generic=byId.get('generic:'+rel);
+  if(generic&&!rejected.has(generic.id)&&familyDescription(rel)!==relationLabels[rel]&&
+    !round.some(p=>p.private&&!p.generic&&p.rel===rel&&!rejected.has(p.id)))return generic;
+ }
+ // Use actual answered clues rather than a fixed countdown or a pseudo-probability
+ // over hundreds of thousands of profiles with incomplete information.
+ const facts=answers.filter(x=>x.q.kind!=='fixed'&&(x.a==='yes'||x.a==='no'));
+ if(facts.length<4)return null;
+ let best=null,bestScore=-Infinity,second=-Infinity,total=0,count=0;
  for(const i of order){
   const p=round[i];
   if(!eligible(p)||rejected.has(p.id))continue;
-  if(!best){best=p;bestScore=scores[i];total=1;continue}
+  if(!best){best=p;bestScore=scores[i];total=1;count=1;continue}
   if(second===-Infinity)second=scores[i];
   total+=Math.exp(scores[i]-bestScore);
+  if(++count>=50)break;
  }
- if(!best||best.generic||bestScore-second<3||1/total<0.90)return null;
- let matched=0,conflicts=0;
+ if(!best||best.generic)return null;
+ let matched=0,conflicts=0,specific=0;
  for(const {q,a} of facts){
-  const dir=a==='yes'||a==='probably'?1:-1;
-  const v=value(best,q)*dir;
-  if(v>=0.6&&(a==='yes'||a==='no'))matched++;
-  if(v<=-0.6&&(a==='yes'||a==='no'))conflicts++;
+  const v=value(best,q)*(a==='yes'?1:-1);
+  if(v>=0.6){matched++;if(a==='yes'||q.kind==='name'||q.kind==='familyDetail')specific++}
+  if(v<=-0.6)conflicts++;
  }
- return matched>=4&&conflicts===0?best:null;
+ const learned=(memory[best.id]?.wins||0)>0;
+ const enough=learned?4:6;
+ if(matched<enough||conflicts>0||specific<2)return null;
+ // As evidence accumulates, allow a reasonable tentative guess.
+ const gap=facts.length>=16?0.65:facts.length>=10?1.05:1.65;
+ const share=facts.length>=16?0.20:facts.length>=10?0.28:0.38;
+ return bestScore-second>=gap&&1/total>=share?best:null;
 }
 function pick(){
  if(!asked.has('real'))return qMap.get('real');
  const first=answers.find(a=>a.q.id==='real')?.a;
  if(first==='unknown'&&!asked.has('fict'))return qMap.get('fict');
- if(mode!=='fiction'){for(const id of ['self','personal'])if(!asked.has(id))return qMap.get(id);}
+ if(mode!=='fiction'){
+  if(!asked.has('personal'))return qMap.get('personal');
+  if(mode==='personal'&&!asked.has('self'))return qMap.get('self');
+ }
+ const familyNext=pendingFamilyQuestion();if(familyNext)return familyNext;
  const eligibleTop=order.filter(i=>eligible(round[i])&&!rejected.has(round[i].id)).slice(0,900);const top=eligibleTop.length?eligibleTop:order.slice(0,900),max=scores[top[0]],sample=top.map(i=>[round[i],Math.exp(Math.max(-18,scores[i]-max))]),total=sample.reduce((s,x)=>s+x[1],0);
  const countNames=answers.filter(x=>x.q.kind==='name').length;
  let best=null,bestScore=-Infinity;
  for(const q of qs){
-  if(asked.has(q.id)||q.kind==='fixed')continue;
+  if(asked.has(q.id)||q.kind==='fixed'||q.kind==='familyDetail')continue;
   if(mode==='personal'&&['public','fiction'].includes(q.kind))continue;
   if(mode==='fiction'&&['personal','public'].includes(q.kind))continue;
   if(mode==='public'&&['personal','fiction'].includes(q.kind))continue;
@@ -223,7 +314,7 @@ function pick(){
   if(q.id==='real')score-=0.015;
   if(score>bestScore){bestScore=score;best=q}
  }
- return best||qs.find(q=>!asked.has(q.id));
+ return best||qs.find(q=>!asked.has(q.id)&&q.kind!=='familyDetail'&&q.kind!=='fixed');
 }
 function renderAnswerChoices(){
  $('nameHint').style.display=current?.kind==='name'?'block':'none';
@@ -235,10 +326,14 @@ function renderAnswerChoices(){
  }
  $('skip').style.display=first?'none':'';
 }
+function updateGuessNow(){
+ const ready=answers.length>=4&&answers.some(x=>x.q.kind!=='fixed'&&x.a!=='unknown')&&!pendingFamilyQuestion();
+ $('guessNow').hidden=!ready;$('guessNow').disabled=!ready;
+}
 function displayQuestion(){
  current=pick();
  if(!current){finish();return}
- renderAnswerChoices();$('q').textContent=current.text;$('step').textContent='QUESTION '+(answers.length+1);
+ renderAnswerChoices();updateGuessNow();$('q').textContent=current.text;$('step').textContent='QUESTION '+(answers.length+1);
  const max=scores[order[0]];let competitive=0;for(const s of scores)if(s>=max-5)competitive++;
  $('count').textContent=fmt(competitive)+' strong possibilities';$('fill').style.width=(answers.length/limit*100)+'%';$('back').disabled=!answers.length;
 }
@@ -246,14 +341,14 @@ function start(){
  round=people.slice();order=round.map((_,i)=>i);answers=[];asked=new Set();rejected=new Set();limit=FIRST_LIMIT;mode='public';done=false;shown=null;confirmedRel=null;nextGuessAt=0;earlyResult=false;resetScores();
  $('intro').style.display='none';$('result').style.display='none';$('game').style.display='block';$('addBox').style.display='none';$('newName').value='';$('saveStatus').textContent='';displayQuestion();
 }
-function answer(a){if(!current||done)return;answers.push({q:current,a});asked.add(current.id);mode=calcMode();apply(current,a);rank();current=null;const candidate=earlyGuess();if(candidate)finish(candidate,true);else if(answers.length>=limit)finish();else displayQuestion()}
-function undo(){if(!answers.length)return;const last=answers.pop();asked.delete(last.q.id);mode=calcMode();resetScores();current=last.q;renderAnswerChoices();$('q').textContent=current.text;$('step').textContent='QUESTION '+(answers.length+1);$('fill').style.width=(answers.length/limit*100)+'%';$('back').disabled=!answers.length;$('count').textContent='Evaluating '+fmt(round.length)+' candidates'}
+function answer(a){if(!current||done)return;answers.push({q:current,a});asked.add(current.id);mode=calcMode();apply(current,a);rank();current=null;if(pendingFamilyQuestion()){if(answers.length>=limit)limit=answers.length+1;displayQuestion();return}const candidate=earlyGuess();if(candidate)finish(candidate,true);else if(answers.length>=limit)finish();else displayQuestion()}
+function undo(){if(!answers.length)return;const last=answers.pop();asked.delete(last.q.id);mode=calcMode();resetScores();current=last.q;renderAnswerChoices();updateGuessNow();$('q').textContent=current.text;$('step').textContent='QUESTION '+(answers.length+1);$('fill').style.width=(answers.length/limit*100)+'%';$('back').disabled=!answers.length;$('count').textContent='Evaluating '+fmt(round.length)+' candidates'}
 function relationFromRound(){if(confirmedRel)return confirmedRel;const map=Object.fromEntries(answers.map(x=>[x.q.id,x.a]));if(map.self==='yes')return 'self';for(const rel of Object.keys(relationLabels))if(map['rel:'+rel]==='yes')return rel;if(map.family==='yes')return 'family';return 'acquaintance'}
-function eligible(p){return mode==='personal'?p.private||(!p.public&&!p.generic):mode==='fiction'?p.real!==true&&!p.private:!p.private&&p.real!==false}
+function eligible(p){if(mode==='personal'&&p.private){const rel=confirmedFamilyRole();if(rel&&p.rel!==rel)return false}return mode==='personal'?p.private||(!p.public&&!p.generic):mode==='fiction'?p.real!==true&&!p.private:!p.private&&p.real!==false}
 function candidates(){let list=order.map(i=>round[i]).filter(p=>eligible(p)&&!rejected.has(p.id));if(mode==='personal'&&!rejected.has('generic:self')&&answers.some(a=>a.q.id==='self'&&a.a==='yes'))list=list.filter(p=>p.rel==='self');return list}
-function label(p){return p.name+(p.fictionImported&&p.work?' – '+p.work:'')+((p.role||p.birth)&&(byName.get(nameKey(p.name))?.length>1)?' – '+(roleNo[p.role]||p.role||'born')+(p.birth?' ('+p.birth+')':''):'')}
+function label(p){if(p.generic&&p.rel===confirmedFamilyRole())return familyDescription(p.rel);return p.name+(p.fictionImported&&p.work?' – '+p.work:'')+((p.role||p.birth)&&(byName.get(nameKey(p.name))?.length>1)?' – '+(roleNo[p.role]||p.role||'born')+(p.birth?' ('+p.birth+')':''):'')}
 function showGuess(p){
- confirmedRel=null;shown=p||null;$('addBox').style.display='none';$('saveStatus').textContent='';$('right').disabled=!p;$('wrong').disabled=!p;
+ confirmedRel=null;shown=p||null;$('addBox').style.display='block';$('save').disabled=false;$('saveStatus').textContent='';$('right').disabled=!p;$('wrong').disabled=!p;
  $('guess').textContent=p?label(p):'I need a little help';
  $('confidence').textContent='After '+answers.length+' questions'+(earlyResult?' · Early guess':'')+(p?.generic&&p.rel!=='self'?' · Relationship':p?.private&&!p.generic?' · Learned locally':'');
  $('resultText').textContent=p?.generic?'Is this your relationship to the person you are thinking of? I can learn their name if you want.':p?'Did I guess who you were thinking of?':'Enter the name below so WHO can learn.';
@@ -263,7 +358,7 @@ function showGuess(p){
  if(!p)$('addBox').style.display='block';
 }
 function finish(candidate=null,early=false){
- done=true;earlyResult=early;current=null;$('game').style.display='none';$('result').style.display='block';$('fill').style.width='100%';$('more').disabled=answers.length>=MAX;$('more').style.display=answers.length>=MAX?'none':'inline-block';$('manual').style.display='inline-block';$('save').disabled=false;showGuess(candidate||candidates()[0])
+ done=true;earlyResult=early;current=null;$('game').style.display='none';$('result').style.display='block';$('fill').style.width='100%';$('more').disabled=answers.length>=MAX;$('more').style.display=answers.length>=MAX?'none':'inline-block';$('save').disabled=false;showGuess(candidate||candidates()[0])
 }
 function continueQuestions(){
  if(answers.length>=MAX)return;
@@ -275,7 +370,7 @@ function learn(p,win=true){
  const m=memory[p.id]||{name:p.name,type:p.private?'private':p.public?'public':'local',rel:p.rel||'',real:p.real,votes:{},wins:0};
  if(!m.votes)m.votes={};m.real=p.real;
  for(const {q,a} of answers){if(a!=='yes'&&a!=='no')continue;
-  if(p.public&&(q.id==='self'||q.id==='personal'||q.kind==='personal'))continue;
+  if(p.public&&(q.id==='self'||q.id==='personal'||q.kind==='personal'||q.kind==='familyDetail'))continue;
   const v=m.votes[q.id]||[0,0];v[a==='yes'?0:1]++;m.votes[q.id]=v}
  if(win)m.wins=(m.wins||0)+1;memory[p.id]=m;return persist();
 }
@@ -287,13 +382,16 @@ $('wrong').onclick=()=>{
  $('resultText').textContent='I guessed wrong! Enter the correct person below, or continue with more questions.';
  showAdd();
 };
-$('manual').onclick=showAdd;
+$('guessNow').onclick=()=>{
+ if(done||$('guessNow').disabled||$('guessNow').hidden)return;
+ finish(candidates()[0]||null,true);
+};
 $('more').onclick=continueQuestions;
 $('right').onclick=()=>{
  if(!shown)return;
  const p=shown;
  if(p.generic&&p.rel!=='self'){confirmedRel=p.rel;$('resultText').textContent='I found the correct relationship! You can teach me the name or a nickname.';showAdd();return}
- const ok=p.generic?true:learn(p);$('confidence').textContent='Correct answer!';$('resultText').textContent=ok?'Fantastic! WHO got it right.'+(p.generic?'':' Your answers are saved for the next round.'):'Correct! However, storage is blocked in your browser.';$('right').disabled=true;$('wrong').disabled=true;$('more').disabled=true;$('alternatives').replaceChildren();
+ const ok=p.generic?true:learn(p);$('save').disabled=true;$('confidence').textContent='Correct answer!';$('resultText').textContent=ok?'Fantastic! WHO got it right.'+(p.generic?'':' Your answers are saved for the next round.'):'Correct! However, storage is blocked in your browser.';$('right').disabled=true;$('wrong').disabled=true;$('more').disabled=true;$('alternatives').replaceChildren();
 };
 $('save').onclick=()=>{
  const name=$('newName').value.trim();if(!name){$('saveStatus').textContent='Enter a name or nickname first.';return}
